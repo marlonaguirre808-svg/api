@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>datos del usuario</h2>
+<p id="nombre"></p>
+<p id="profesion"></p>
+<p id="edad"></p>
+
+
+<script>
+    fetch('http://localhost:3000/usuario')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('nombre').innerText = `Nombre: ${data.nombre}`;
+            document.getElementById('profesion').innerText = `Profesion: ${data.profesion}`;
+            document.getElementById('edad').innerText = `Edad: ${data.edad}`;
+        })
+        .catch(error => console.error('Error al obtener los datos del usuario:', error));
+</script>
+</body>
+</html>
