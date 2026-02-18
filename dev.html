@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>datos del carro</h2>
+<p id="marca"></p>
+<p id="modelo"></p>
+<p id="año"></p>
+<p id="kilometraje"></p>
+
+<script>
+    fetch('http://localhost:3000/carro')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('marca').innerText = `Marca: ${data.marca}`;
+            document.getElementById('modelo').innerText = `Modelo: ${data.modelo}`;
+            document.getElementById('año').innerText = `Año: ${data.año}`;
+            document.getElementById('kilometraje').innerText = `Kilometraje: ${data.kilometraje}`;
+        })
+        .catch(error => console.error('Error al obtener los datos del carro:', error));
+</script>
+</body>
+</html>
